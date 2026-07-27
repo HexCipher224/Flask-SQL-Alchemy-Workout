@@ -1,5 +1,7 @@
 from config import db
+from sqlalchemy.orm import validates
 from sqlalchemy_serializer import SerializerMixin
+from sqlalchemy import CheckConstraint
 
 class Workout(db.Model):
     __tablename__ = 'workouts'
@@ -15,8 +17,8 @@ class Workout(db.Model):
     # Model Validations
     @validates('name')
     def validate_name(self, key, value):
-        if not value or len(value.strip()) < 3:
-            raise ValueError("Workout name must be at least 3 characters long.")
+        if not value or not value.strip():
+            raise ValueError("Workout name cannot be empty.")
         return value.strip()
 
 
