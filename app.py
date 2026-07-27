@@ -1,15 +1,21 @@
-from config import app, db, api
+from config import app, api
 from models import Workout, Exercise, WorkoutExercise
 
-app = Flask(__name__)
+# Import your resources here when you create them
+# from controllers.workout import WorkoutList, WorkoutByID
+# from controllers.exercise import ExerciseList, ExerciseByID
 
-# Configure SQLite database
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+# Register API resources here
+# api.add_resource(WorkoutList, "/workouts")
+# api.add_resource(WorkoutByID, "/workouts/<int:id>")
+# api.add_resource(ExerciseList, "/exercises")
+# api.add_resource(ExerciseByID, "/exercises/<int:id>")
 
-# Initialize extensions
-db.init_app(app)
-migrate = Migrate(app, db)  # <--- THIS ENABLES THE 'flask db' COMMAND
+@app.route("/")
+def index():
+    return {
+        "message": "Flask SQLAlchemy Workout API is running!"
+    }, 200
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(port=5555, debug=True)
