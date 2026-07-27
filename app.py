@@ -1,7 +1,5 @@
-import os
-from flask import Flask
-from flask_migrate import Migrate
-from models import db
+from config import app, db, api
+from models import Workout, Exercise, WorkoutExercise
 
 app = Flask(__name__)
 
