@@ -1,5 +1,6 @@
 from config import app, api
 from models import Workout, Exercise, WorkoutExercise
+from resources.workouts import WorkoutListResource, WorkoutResource
 
 # Import your resources here when you create them
 # from controllers.workout import WorkoutList, WorkoutByID
