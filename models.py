@@ -1,6 +1,5 @@
 from config import db
-from sqlalchemy.orm import validates
-from sqlalchemy import CheckConstraint
+from sqlalchemy_serializer import SerializerMixin
 
 class Workout(db.Model):
     __tablename__ = 'workouts'
